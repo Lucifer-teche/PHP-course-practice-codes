@@ -1,0 +1,197 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-op: #f59e0b;
+    --accent-op-hover: #d97706;
+    --accent-btn: rgba(255, 255, 255, 0.1);
+    --accent-btn-hover: rgba(255, 255, 255, 0.2);
+    --accent-clear: #ef4444;
+    --accent-clear-hover: #dc2626;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    padding: 20px;
+}
+
+.calculator-container {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 900px;
+}
+
+.calculator-card, .history-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.calculator-card {
+    flex: 1;
+    min-width: 320px;
+    max-width: 420px;
+}
+
+.history-card {
+    flex: 1;
+    min-width: 320px;
+    max-width: 450px;
+}
+
+.header h1, .history-card h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.display-container {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    word-break: break-all;
+}
+
+.previous-expression {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    min-height: 1.4rem;
+}
+
+.current-result {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-top: 4px;
+}
+
+.error-message, .log-error {
+    color: #f87171;
+}
+
+.calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-group {
+    display: flex;
+    gap: 12px;
+}
+
+.num-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 14px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+}
+
+.num-input:focus {
+    border-color: #38bdf8;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    padding: 14px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: var(--accent-btn);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--accent-btn-hover);
+}
+
+.btn-op {
+    background: var(--accent-op);
+    color: #0f172a;
+}
+
+.btn-clear {
+    background: var(--accent-clear);
+    grid-column: span 2;
+}
+
+.btn-equals {
+    background: #38bdf8;
+    color: #0f172a;
+    grid-column: span 2;
+}
+
+/* History Table Styling */
+.table-wrapper {
+    max-height: 350px;
+    overflow-y: auto;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.88rem;
+}
+
+th, td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+th {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+td {
+    color: var(--text-primary);
+}
