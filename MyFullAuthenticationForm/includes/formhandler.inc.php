@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $hashedPwd = password_hash($pwd, PASSWORD_DEFAULT);
 
-        $query = "INSERT INTO users (username, pwd, email, role) VALUES (:username, :pwd, :email, 'user');";
+        $query = "INSERT INTO users (username, password, email, role) VALUES (:username, :pwd, :email, 'user');";
         $stmt = $pdo->prepare($query);
 
         $stmt->bindParam(":username", $username);
