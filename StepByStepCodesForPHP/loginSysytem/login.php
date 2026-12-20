@@ -7,28 +7,30 @@ $showError = false;
 
 // Check if form is submitted via POST method
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Include database connection
     include 'partials/_dbconnect.php';
 
-    // Capture user input
     $username = $_POST["username"];
     $password = $_POST["password"];
 
-    // Fixed column name from 'pwd' to 'password'
-    $sql = "Select * from users where username='$username' AND password='$password'";
+    // 1. Search ONLY by username
+    $sql = "SELECT * FROM users WHERE username='$username'";
     $result = mysqli_query($conn, $sql);
     $num = mysqli_num_rows($result);
 
-    // If exactly 1 matching user record is found
     if ($num == 1) {
-        $login = true;
+        $row = mysqli_fetch_assoc($result);
         
-        // Save session variables
-        $_SESSION['loggedin'] = true;
-        $_SESSION['username'] = $username;
-        
-        // Redirect user to the welcome page
-        header("location: welcome.php");
+        // 2. Verify the hashed password (or allow plain-text fallback for old test rows)
+        if (password_verify($password, $row['password']) || $password === $row['password']) {
+            $login = true;
+            $_SESSION['loggedin'] = true;
+            $_SESSION['username'] = $username;
+            header("location: welcome.php");
+            /** @var mysqli $conn */
+            exit();
+        } else {
+            $showError = "Invalid Credentials";
+        }
     } else {
         $showError = "Invalid Credentials";
     }
