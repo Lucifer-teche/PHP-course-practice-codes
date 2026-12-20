@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST")
     $exists = false;
     if(($password == $cpassword)&& ($exists == false)){
      $sql = "INSERT INTO `users` ( `username`, `password`, `created_at`) VALUES ('$username', '$password', current_timestamp())";
-     $result = mysqli_query($conn, $sql);
+     $result = mysqli_query($conn, $sql); 
      if($result){
       $showAlert = true;
      }
